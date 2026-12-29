@@ -68,12 +68,7 @@ Notification texts pass through Expo, Apple and Google, so do not put confidenti
     copy .env.example .env.local     (and put the server address in it)
     npx expo start
 
-The screens can be tried in Expo Go. Pushes need our own build on a real phone:
-
-1. Create an Expo account, then `npx eas-cli@latest init` in `mobile/` (stores the project id in `app.json`).
-2. Android: create a Firebase project and give its `google-services.json` and FCM V1 service account key to EAS.
-3. iPhone: join the Apple Developer Program; EAS creates the push key.
-4. `npx eas-cli@latest build`
+The screens can be tried in Expo Go. Pushes need our own build on a real phone: see [PUSH-SETUP.md](PUSH-SETUP.md).
 
 Before the first store release, settle the app id (`com.rationallive.app` in `app.json`), which cannot be changed
 afterwards, and replace the placeholder icons in `mobile/assets/`. Store builds must use an HTTPS server address.
