@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.db
+*.db-shm
+*.db-wal
+appsettings.*.json
+
+# Keys: this repository is public
+*.p8
+google-services.json
+GoogleService-Info.plist
+*service-account*.json

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RationalLive.Server/RationalLive.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RationalLive.Server.Tests/RationalLive.Server.Tests.csproj" />
+  </Folder>
+</Solution>
