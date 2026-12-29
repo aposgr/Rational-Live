@@ -24,6 +24,11 @@ PowerShell:
 
 Tests: `dotnet test` in `server/`.
 
+To make a package that runs on a Windows PC without .NET, publish into a folder and add the files of `server/windows/`,
+which start the server, add customers and send messages (see `README.txt` there):
+
+    dotnet publish src/RationalLive.Server -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+
 Other settings (environment variables):
 
 | Name | Purpose |
@@ -68,7 +73,7 @@ Notification texts pass through Expo, Apple and Google, so do not put confidenti
     copy .env.example .env.local     (and put the server address in it)
     npx expo start
 
-The screens can be tried in Expo Go. Pushes need our own build on a real phone: see [PUSH-SETUP.md](PUSH-SETUP.md).
+Without a server address in `.env.local`, the login screen asks for one. The screens can be tried in Expo Go. Pushes need our own build on a real phone: see [PUSH-SETUP.md](PUSH-SETUP.md).
 
 Before the first store release, settle the app id (`com.rationallive.app` in `app.json`), which cannot be changed
 afterwards, and replace the placeholder icons in `mobile/assets/`. Store builds must use an HTTPS server address.

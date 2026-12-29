@@ -11,11 +11,23 @@ export class ApiError extends Error {
   }
 }
 
-const baseUrl = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+/** Fixed when the app is built. Test builds may leave it out; the login screen then asks for it. */
+export const hasFixedServer = !!process.env.EXPO_PUBLIC_API_URL;
+let baseUrl = cleanAddress(process.env.EXPO_PUBLIC_API_URL ?? '');
+
+export function cleanAddress(address: string): string {
+  const trimmed = address.trim().replace(/\/+$/, '');
+  return trimmed === '' || /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+}
+
+export function setServer(address: string) {
+  if (!hasFixedServer) baseUrl = cleanAddress(address);
+}
+
 const TIMEOUT_MS = 15000;
 
 async function call<T>(method: string, path: string, token?: string, body?: unknown): Promise<T> {
-  if (!baseUrl) throw new ApiError('The app has no server address (EXPO_PUBLIC_API_URL).', 0);
+  if (!baseUrl) throw new ApiError('Enter the server address.', 0);
 
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);

@@ -63,6 +63,7 @@ If it already exists, use `env:update` in place of `env:create`.
     npx eas-cli@latest build --platform android --profile preview
 
 Let EAS create the Android keystore when it asks. When the build is done, scan the QR code with the phone and install the app.
+If the earlier test version (`RationalLive-test.apk`) is on the phone, uninstall it first: it is signed with a different key.
 
 ## 7. Send a push
 
